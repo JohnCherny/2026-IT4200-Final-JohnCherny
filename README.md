@@ -101,3 +101,12 @@ Build and run:
 - Created a Docker bridge network for the applications.
 - Ran terraform init, fmt, validate, plan and apply.
 - Added Terraform state files to .gitignore.
+
+### Task 9 - Terraform Run Our App
+
+- Used Terraform to build the Pokemon API image and start the container.
+- Connected the API to the Docker network.
+- Added a port variable and URL output.
+- Tested the status and Pokemon lookup endpoints.
+
+API: http://localhost:18000
