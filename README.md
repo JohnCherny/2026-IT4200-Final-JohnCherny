@@ -80,3 +80,17 @@ API: http://localhost:8000
 - Added pip caching and a 10-minute timeout.
 - Added downloadable XML test reports.
 - Both Python versions run independently.
+
+### Task 7 - Dockerfile
+
+- Created a Dockerfile using Python 3.14 slim.
+- Added a .dockerignore file.
+- Configured the container to run as a non-root user.
+- Added a health check using /status.
+- Built the image and tested the running container.
+- Verified the status and Pokemon lookup endpoints.
+
+Build and run:
+
+    docker build -t it4200-pokemon .
+    docker run --rm -p 8000:8000 it4200-pokemon
