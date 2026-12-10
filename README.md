@@ -29,6 +29,7 @@ pytest
 | Method | Path | Description |
 | --- | --- | --- |
 | GET | `/` | Welcome message and list of endpoints |
+| GET | `/status` | Application health status |
 | GET | `/pokemon` | All Pokemon, optionally filtered with `?type=` |
 | GET | `/pokemon/bug` | All Bug type Pokemon |
 | GET | `/pokemon/<id>` | One Pokemon by id |
@@ -61,3 +62,11 @@ pytest
 - Corrected the dictionary key used by the Bug endpoint.
 - Verified the existing unit tests after applying the fixes.
 - Incremented the patch version to v1.0.1 because these changes correct existing functionality without introducing breaking changes.
+
+### Task 3 - More Semantic Versioning
+
+- Added a GET /status endpoint for application health monitoring.
+- Added a unit test to verify the endpoint returns HTTP 200 and an appropriate JSON response.
+- Incremented the minor version from v1.0.1 to v1.1.0.
+- A minor version increment was selected because the endpoint adds new functionality without breaking the existing API.
+- Published annotated Git tags to the remote repository.

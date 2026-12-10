@@ -16,3 +16,9 @@ def test_home_lists_endpoints(client):
 def test_home_has_no_duplicate_endpoints(client):
     endpoints = client.get("/").get_json()["endpoints"]
     assert len(endpoints) == len(set(endpoints))
+
+
+def test_status_endpoint(client):
+    response = client.get("/status")
+    assert response.status_code == 200
+    assert response.get_json()["status"] == "ok"
