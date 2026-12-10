@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Pokemon Explorer</title>
+    <style>
+        body {
+            background: #202020;
+            color: white;
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+        h1 { color: gold; }
+        button {
+            padding: 10px;
+            margin: 4px;
+            background: gold;
+            border: none;
+            cursor: pointer;
+        }
+        pre {
+            background: #303030;
+            padding: 20px;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+    <h1>Pokemon Explorer</h1>
+    <p>IT4200 Final Project</p>
+
+    <button onclick="loadData('/status')">Status</button>
+    <button onclick="loadData('/random')">Random Pokemon</button>
+    <button onclick="loadData('/pokemon/25')">Pikachu</button>
+    <button onclick="loadData('/pokemon/bug')">Bug Pokemon</button>
+    <button onclick="loadData('/types')">Types</button>
+    <button onclick="loadData('/areas')">Regions</button>
+
+    <pre id="output">Select an endpoint.</pre>
+
+    <script>
+        async function loadData(endpoint) {
+            const output = document.getElementById('output');
+
+            try {
+                const response = await fetch('/api' + endpoint);
+                if (!response.ok) {
+                    throw new Error('HTTP ' + response.status);
+                }
+                output.textContent = JSON.stringify(
+                    await response.json(), null, 2
+                );
+            } catch (error) {
+                output.textContent = error.message;
+            }
+        }
+    </script>
+</body>
+</html>

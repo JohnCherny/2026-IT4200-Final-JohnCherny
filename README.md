@@ -110,3 +110,27 @@ Build and run:
 - Tested the status and Pokemon lookup endpoints.
 
 API: http://localhost:18000
+
+### Task 10 - Terraform Run Two Apps
+
+- Created a Pokemon web frontend using HTML, JavaScript and NGINX.
+- Added a second Dockerfile for the frontend.
+- Used Terraform to deploy both applications.
+- Connected the frontend to the API using an NGINX reverse proxy.
+- Tested both containers and communication between them.
+
+API: http://localhost:18000
+
+Frontend: http://localhost:18080
+
+## Terraform Deployment
+
+    terraform -chdir=terraform init
+    terraform -chdir=terraform validate
+    terraform -chdir=terraform plan
+    terraform -chdir=terraform apply
+    terraform -chdir=terraform output
+
+To remove the containers and network:
+
+    terraform -chdir=terraform destroy
