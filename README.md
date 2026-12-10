@@ -70,3 +70,13 @@ pytest
 - Incremented the minor version from v1.0.1 to v1.1.0.
 - A minor version increment was selected because the endpoint adds new functionality without breaking the existing API.
 - Published annotated Git tags to the remote repository.
+
+### Task 4 - Unit Tests
+
+- Initial testing identified 32 passing tests and 2 failing tests.
+- Corrected the application bugs responsible for both failures.
+- Added regression coverage for the previously untested Bug endpoint.
+- Added tests for consistent Bug filtering and mixed-case type searches.
+- Added direct unit tests for find_by_id and total_stats.
+- Expanded the original test suite from 34 to 40 tests, including the status endpoint test from Task 3.
+- Verified that all tests pass using pytest.
