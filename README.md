@@ -1,6 +1,6 @@
 # IT4200 Final
 
-A small Flask API that returns Pokemon data as JSON.
+A Flask REST API that provides Pokemon data, battle comparisons and evolution chains in JSON format.
 
 ## Setup
 
