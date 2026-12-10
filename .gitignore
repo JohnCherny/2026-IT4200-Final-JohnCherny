@@ -8,3 +8,12 @@ venv/
 
 # Generated test reports
 test-results.xml
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+crash.log
+crash.*.log

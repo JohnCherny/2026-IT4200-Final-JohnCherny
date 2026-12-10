@@ -94,3 +94,10 @@ Build and run:
 
     docker build -t it4200-pokemon .
     docker run --rm -p 8000:8000 it4200-pokemon
+
+### Task 8 - Terraform
+
+- Created a Terraform configuration using the Docker provider.
+- Created a Docker bridge network for the applications.
+- Ran terraform init, fmt, validate, plan and apply.
+- Added Terraform state files to .gitignore.
