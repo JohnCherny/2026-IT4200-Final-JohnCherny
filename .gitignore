@@ -17,3 +17,6 @@ test-results.xml
 *.tfvars
 crash.log
 crash.*.log
+
+# Generated GitHub Pages files
+/site/

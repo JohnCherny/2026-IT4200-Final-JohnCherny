@@ -134,3 +134,19 @@ Frontend: http://localhost:18080
 To remove the containers and network:
 
     terraform -chdir=terraform destroy
+
+### Additional Improvement - GitHub Pages
+
+- Created a Python script to export API responses as JSON.
+- Generated 227 JSON files from the Flask API.
+- Built a web interface for searches, filters, stats, evolutions and battles.
+- Added a GitHub Actions workflow to build and deploy the website.
+- Verified the generated JSON files and all 40 unit tests.
+- The public website uses read-only data.
+
+Website: https://johncherny.github.io/2026-IT4200-Final-JohnCherny/
+
+Run locally:
+
+    python -m scripts.export_api
+    python -m http.server 8080 --directory site

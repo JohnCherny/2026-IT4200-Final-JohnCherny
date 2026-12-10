@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pokemon Explorer</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            background: #171717;
+            color: white;
+            font-family: Arial, sans-serif;
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        h1, h2 { color: #facc15; }
+
+        section {
+            background: #262626;
+            padding: 18px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        button {
+            background: #facc15;
+            color: #171717;
+            border: none;
+            padding: 10px 14px;
+            margin: 4px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover { background: #eab308; }
+
+        input, select {
+            padding: 10px;
+            margin: 4px;
+            background: #404040;
+            color: white;
+            border: 1px solid #666;
+            border-radius: 5px;
+            max-width: 100%;
+        }
+
+        pre {
+            background: #101010;
+            color: #86efac;
+            padding: 20px;
+            border-radius: 8px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        a { color: #facc15; }
+        p { line-height: 1.5; }
+    </style>
+</head>
+
+<body>
+
+    <h1>Pokemon Explorer</h1>
+
+    <p>IT4200 Final Project</p>
+
+    <p>
+        Static Pokemon API data generated from Flask
+        and hosted on GitHub Pages.
+    </p>
+
+    <section>
+        <h2>API Endpoints</h2>
+
+        <button onclick="show('pokemon.json')">All Pokemon</button>
+        <button onclick="randomPokemon()">Random Pokemon</button>
+        <button onclick="show('pokemon/bug.json')">Bug Pokemon</button>
+        <button onclick="show('types.json')">Types</button>
+        <button onclick="show('areas.json')">Regions</button>
+        <button onclick="show('status.json')">Exported API Status</button>
+        <button onclick="show('endpoints.json')">Endpoints</button>
+    </section>
+
+    <section>
+        <h2>Search Pokemon</h2>
+
+        <input id="search" placeholder="Pokemon name or ID">
+
+        <button onclick="searchPokemon()">Search</button>
+    </section>
+
+    <section>
+        <h2>Filter by Type</h2>
+
+        <select id="type"></select>
+
+        <button onclick="filterType()">Filter</button>
+    </section>
+
+    <section>
+        <h2>Pokemon Details</h2>
+
+        <input id="detailId" type="number" min="1"
+               placeholder="Pokemon ID" value="25">
+
+        <button onclick="details('stats')">Stats</button>
+        <button onclick="details('evolution')">Evolution</button>
+    </section>
+
+    <section>
+        <h2>Pokemon Battle</h2>
+
+        <input id="first" type="number" min="1" value="25">
+        <input id="second" type="number" min="1" value="150">
+
+        <button onclick="battle()">Battle</button>
+    </section>
+
+    <section>
+        <h2>Explore Regions</h2>
+
+        <select id="region"></select>
+
+        <button onclick="showRegion()">Explore</button>
+    </section>
+
+    <section>
+        <h2>JSON Response</h2>
+
+        <pre id="output" aria-live="polite">Select an endpoint.</pre>
+    </section>
+
+    <section>
+        <h2>Raw API Data</h2>
+
+        <p>
+            <a href="./api/pokemon.json">Pokemon JSON</a> |
+            <a href="./api/types.json">Types JSON</a> |
+            <a href="./api/areas.json">Regions JSON</a>
+        </p>
+
+        <p>
+            <a href="https://github.com/JohnCherny/2026-IT4200-Final-JohnCherny">
+                GitHub Repository
+            </a>
+        </p>
+
+        <p>
+            This site uses read-only data. The original Flask API
+            supports POST requests when run locally.
+        </p>
+    </section>
+
+    <script>
+        const output = document.getElementById("output");
+
+        async function getData(path) {
+            const response = await fetch("./api/" + path);
+
+            if (!response.ok) {
+                throw new Error("Not found: HTTP " + response.status);
+            }
+
+            return response.json();
+        }
+
+        function display(data) {
+            output.textContent = JSON.stringify(data, null, 2);
+        }
+
+        function displayError(error) {
+            display({error: error.message});
+        }
+
+        async function show(path) {
+            try {
+                display(await getData(path));
+            } catch (error) {
+                displayError(error);
+            }
+        }
+
+        function searchPokemon() {
+            const value = document.getElementById("search")
+                .value.trim().toLowerCase();
+
+            if (!value) {
+                return display({error: "Enter a name or ID"});
+            }
+
+            if (/^\d+$/.test(value)) {
+                return show("pokemon/" + Number(value) + ".json");
+            }
+
+            show("pokemon/name/" +
+                 encodeURIComponent(value) + ".json");
+        }
+
+        function filterType() {
+            const type = document.getElementById("type").value;
+
+            show("pokemon/type/" + type + ".json");
+        }
+
+        function details(category) {
+            const id = Number(
+                document.getElementById("detailId").value
+            );
+
+            if (!Number.isInteger(id) || id < 1) {
+                return display({error: "Enter a valid Pokemon ID"});
+            }
+
+            show("pokemon/" + id + "/" + category + ".json");
+        }
+
+        function showRegion() {
+            const region = document.getElementById("region").value;
+
+            show("areas/" + region + ".json");
+        }
+
+        async function randomPokemon() {
+            try {
+                const data = await getData("pokemon.json");
+                const index = Math.floor(
+                    Math.random() * data.pokemon.length
+                );
+
+                display(data.pokemon[index]);
+            } catch (error) {
+                displayError(error);
+            }
+        }
+
+        function totalStats(pokemon) {
+            return pokemon.hp + pokemon.attack +
+                   pokemon.defense + pokemon.speed;
+        }
+
+        async function battle() {
+            try {
+                const firstId = Number(
+                    document.getElementById("first").value
+                );
+
+                const secondId = Number(
+                    document.getElementById("second").value
+                );
+
+                if (!Number.isInteger(firstId) || firstId < 1 ||
+                    !Number.isInteger(secondId) || secondId < 1) {
+                    throw new Error("Enter two valid Pokemon IDs");
+                }
+
+                const [first, second] = await Promise.all([
+                    getData("pokemon/" + firstId + ".json"),
+                    getData("pokemon/" + secondId + ".json")
+                ]);
+
+                const firstTotal = totalStats(first);
+                const secondTotal = totalStats(second);
+
+                let winner = "Tie";
+
+                if (firstTotal > secondTotal) {
+                    winner = first.name;
+                } else if (secondTotal > firstTotal) {
+                    winner = second.name;
+                }
+
+                display({
+                    first: {
+                        name: first.name,
+                        total: firstTotal
+                    },
+                    second: {
+                        name: second.name,
+                        total: secondTotal
+                    },
+                    winner: winner
+                });
+
+            } catch (error) {
+                displayError(error);
+            }
+        }
+
+        async function initialize() {
+            try {
+                const types = await getData("types.json");
+                const areas = await getData("areas.json");
+
+                for (const type of types.types) {
+                    document.getElementById("type").add(
+                        new Option(type, type.toLowerCase())
+                    );
+                }
+
+                for (const area of areas.areas) {
+                    document.getElementById("region").add(
+                        new Option(
+                            area.region,
+                            area.region.toLowerCase()
+                        )
+                    );
+                }
+
+                await show("pokemon/25.json");
+            } catch (error) {
+                displayError(error);
+            }
+        }
+
+        initialize();
+    </script>
+</body>
+</html>
