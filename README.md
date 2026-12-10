@@ -1,103 +1,82 @@
 # IT4200 Final
 
-A Flask REST API that provides Pokemon data, regions, towns, battle comparisons and evolution chains in JSON format.
+A Flask API for Pokemon data, battles, evolutions, regions and towns.
 
 ## Setup
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-```
+    python3 -m venv .venv
+    source .venv/bin/activate
+    pip install -r requirements.txt
 
 ## Run the app
 
-```bash
-python app.py
-```
+    python app.py
 
-The API runs at http://127.0.0.1:8000/
+API: http://localhost:8000
 
-## Run the tests
+## Run tests
 
-```bash
-pytest
-```
+    python -m pytest -v
 
 ## Endpoints
 
 | Method | Path | Description |
 | --- | --- | --- |
-| GET | `/` | Welcome message and list of endpoints |
-| GET | `/status` | Application health status |
-| GET | `/pokemon` | All Pokemon, optionally filtered with `?type=` |
-| GET | `/pokemon/bug` | All Bug type Pokemon |
-| GET | `/pokemon/<id>` | One Pokemon by id |
-| GET | `/pokemon/name/<name>` | One Pokemon by name |
-| GET | `/pokemon/<id>/evolution` | Evolution chain starting at that Pokemon |
-| GET | `/pokemon/<id>/stats` | Base stats and stat total |
-| GET | `/types` | Every type in the dataset |
-| GET | `/areas` | Every region and its towns |
-| GET | `/areas/<region>` | One region and its towns |
-| GET | `/random` | A random Pokemon |
-| GET | `/battle?first=<id>&second=<id>` | Compare two Pokemon by stat total |
+| GET | `/` | Welcome message and endpoints |
+| GET | `/status` | Application status |
+| GET | `/pokemon` | All Pokemon |
+| GET | `/pokemon?type=fire` | Filter Pokemon by type |
+| GET | `/pokemon/bug` | Bug type Pokemon |
+| GET | `/pokemon/<id>` | Find Pokemon by ID |
+| GET | `/pokemon/name/<name>` | Find Pokemon by name |
+| GET | `/pokemon/<id>/evolution` | Evolution chain |
+| GET | `/pokemon/<id>/stats` | Pokemon stats |
+| GET | `/types` | Pokemon types |
+| GET | `/areas` | Regions and towns |
+| GET | `/areas/<region>` | Find a region |
+| GET | `/random` | Random Pokemon |
+| GET | `/battle?first=<id>&second=<id>` | Battle two Pokemon |
 | POST | `/pokemon` | Add a Pokemon |
 
-## Final Exam Improvements
+## Final Exam Tasks
 
 ### Task 1 - Merge Conflict
 
-- Created two independent branches: docs/regions and docs/battle.
-- Modified the same README description on both branches.
-- Merged docs/regions into main successfully.
-- Encountered a content conflict when merging docs/battle.
-- Resolved the conflict by combining both descriptions.
-- Preserved both branches and their changes in the merge history.
+- Created two branches: `docs/regions` and `docs/battle`.
+- Changed the same line in the README on both branches.
+- Merged both branches and resolved the conflict by combining the descriptions.
 
 ### Task 2 - Semantic Versioning
 
-- Established v1.0.0 as the original application baseline using an annotated Git tag.
-- Fixed Pokemon filtering to include secondary types.
-- Fixed case-sensitive Pokemon name searches.
-- Corrected the dictionary key used by the Bug endpoint.
-- Verified the existing unit tests after applying the fixes.
-- Incremented the patch version to v1.0.1 because these changes correct existing functionality without introducing breaking changes.
+- Tagged the original application as `v1.0.0`.
+- Fixed secondary type filtering, case-sensitive name searches and the broken Bug endpoint.
+- Tagged the bug fixes as `v1.0.1`.
+- All 34 original tests passed after the fixes.
 
 ### Task 3 - More Semantic Versioning
 
-- Added a GET /status endpoint for application health monitoring.
-- Added a unit test to verify the endpoint returns HTTP 200 and an appropriate JSON response.
-- Incremented the minor version from v1.0.1 to v1.1.0.
-- A minor version increment was selected because the endpoint adds new functionality without breaking the existing API.
-- Published annotated Git tags to the remote repository.
+- Added a `/status` endpoint and a test for it.
+- Tagged the new feature as `v1.1.0`.
+- Pushed all version tags to GitHub.
 
 ### Task 4 - Unit Tests
 
-- Initial testing identified 32 passing tests and 2 failing tests.
-- Corrected the application bugs responsible for both failures.
-- Added regression coverage for the previously untested Bug endpoint.
-- Added tests for consistent Bug filtering and mixed-case type searches.
-- Added direct unit tests for find_by_id and total_stats.
-- Expanded the original test suite from 34 to 40 tests, including the status endpoint test from Task 3.
-- Verified that all tests pass using pytest.
+- The original test results were 32 passed and 2 failed.
+- Fixed both failing tests by correcting the application code.
+- Restored test coverage for the Bug endpoint.
+- Added tests for type filtering, ID lookup and stat calculations.
+- Increased the test count from 34 to 40.
+- All 40 tests passed locally.
 
 ### Task 5 - GitHub Workflow
 
-- Created .github/workflows/python-ci.yml.
-- Configured continuous integration for pushes and pull requests targeting main.
-- Added support for manually triggering the workflow.
-- Configured an Ubuntu runner with Python 3.14.
-- Automated dependency installation, Python syntax verification and pytest execution.
-- Configured the workflow to fail when syntax errors or unit test failures are detected.
+- Created `python-ci.yml` using GitHub Actions.
+- Runs on pushes and pull requests to main.
+- Installs dependencies, checks Python syntax and runs pytest.
 
 ### Task 6 - Update GitHub Workflow
 
-- Improved the existing Python CI workflow.
-- Implemented matrix testing for Python 3.13 and 3.14.
-- Added pip dependency caching to improve execution efficiency.
-- Disabled fail-fast so both Python versions are tested independently.
-- Added a 10-minute timeout to prevent indefinitely running jobs.
-- Configured pytest to generate JUnit XML test reports.
-- Configured GitHub Actions to retain downloadable test reports for seven days.
-- Configured report uploading even when tests fail.
-- Excluded locally generated test reports from version control.
+- Updated the workflow to test Python 3.13 and 3.14.
+- Added pip caching and a 10-minute timeout.
+- Added downloadable XML test reports.
+- Both Python versions run independently.
