@@ -89,3 +89,15 @@ pytest
 - Configured an Ubuntu runner with Python 3.14.
 - Automated dependency installation, Python syntax verification and pytest execution.
 - Configured the workflow to fail when syntax errors or unit test failures are detected.
+
+### Task 6 - Update GitHub Workflow
+
+- Improved the existing Python CI workflow.
+- Implemented matrix testing for Python 3.13 and 3.14.
+- Added pip dependency caching to improve execution efficiency.
+- Disabled fail-fast so both Python versions are tested independently.
+- Added a 10-minute timeout to prevent indefinitely running jobs.
+- Configured pytest to generate JUnit XML test reports.
+- Configured GitHub Actions to retain downloadable test reports for seven days.
+- Configured report uploading even when tests fail.
+- Excluded locally generated test reports from version control.
