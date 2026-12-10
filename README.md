@@ -1,6 +1,6 @@
 # IT4200 Final
 
-A Flask REST API that provides Pokemon data, regions and towns in JSON format.
+A Flask REST API that provides Pokemon data, regions, towns, battle comparisons and evolution chains in JSON format.
 
 ## Setup
 
@@ -41,3 +41,14 @@ pytest
 | GET | `/random` | A random Pokemon |
 | GET | `/battle?first=<id>&second=<id>` | Compare two Pokemon by stat total |
 | POST | `/pokemon` | Add a Pokemon |
+
+## Final Exam Improvements
+
+### Task 1 - Merge Conflict
+
+- Created two independent branches: docs/regions and docs/battle.
+- Modified the same README description on both branches.
+- Merged docs/regions into main successfully.
+- Encountered a content conflict when merging docs/battle.
+- Resolved the conflict by combining both descriptions.
+- Preserved both branches and their changes in the merge history.
