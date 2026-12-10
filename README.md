@@ -80,3 +80,12 @@ pytest
 - Added direct unit tests for find_by_id and total_stats.
 - Expanded the original test suite from 34 to 40 tests, including the status endpoint test from Task 3.
 - Verified that all tests pass using pytest.
+
+### Task 5 - GitHub Workflow
+
+- Created .github/workflows/python-ci.yml.
+- Configured continuous integration for pushes and pull requests targeting main.
+- Added support for manually triggering the workflow.
+- Configured an Ubuntu runner with Python 3.14.
+- Automated dependency installation, Python syntax verification and pytest execution.
+- Configured the workflow to fail when syntax errors or unit test failures are detected.
