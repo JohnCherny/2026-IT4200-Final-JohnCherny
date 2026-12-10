@@ -52,3 +52,12 @@ pytest
 - Encountered a content conflict when merging docs/battle.
 - Resolved the conflict by combining both descriptions.
 - Preserved both branches and their changes in the merge history.
+
+### Task 2 - Semantic Versioning
+
+- Established v1.0.0 as the original application baseline using an annotated Git tag.
+- Fixed Pokemon filtering to include secondary types.
+- Fixed case-sensitive Pokemon name searches.
+- Corrected the dictionary key used by the Bug endpoint.
+- Verified the existing unit tests after applying the fixes.
+- Incremented the patch version to v1.0.1 because these changes correct existing functionality without introducing breaking changes.
